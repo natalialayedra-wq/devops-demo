@@ -21,3 +21,11 @@ jobs:
           cat archivo.txt
           echo "Verificando estructura del proyecto:"
           ls -la ..
+      - name: Validar existencia de README.md
+        run: |
+          if [ -f "README.md" ]; then
+            echo "Validación exitosa: README.md existe."
+          else
+            echo "Error: falta el archivo README.md"
+            exit 1
+          fi
